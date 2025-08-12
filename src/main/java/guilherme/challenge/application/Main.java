@@ -6,6 +6,8 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.*;
 
+import static guilherme.challenge.entities.Funcionario.calcularIdade;
+
 public class Main {
   public static void main(String[] args) {
     // 3.1 Inserir todos os funcionários, na mesma ordem e informações da tabela acima.
@@ -57,5 +59,15 @@ public class Main {
 
     System.out.println();
     System.out.printf("Funcionários aniversariantes de Outubro/Dezembro: " + aniversariantesOutDez.toString());
+
+    // 3.9 Imprimir o funcionário com a maior idade, exibir os atributos: nome e idade.
+    System.out.println();
+    Funcionario maisVelho = funcionarios.stream().min(Comparator.comparing(Funcionario::getDataNascimento)).orElse(null);
+
+    if (maisVelho != null) {
+      int idade = calcularIdade(maisVelho.getDataNascimento(), LocalDate.now());
+      System.out.printf("Funcionário mais velho: " + maisVelho.getNome() + " | " + "Idade: " + idade);
+      System.out.println();
+    }
   }
 }

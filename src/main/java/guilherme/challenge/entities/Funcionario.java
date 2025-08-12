@@ -3,6 +3,7 @@ package guilherme.challenge.entities;
 import java.math.BigDecimal;
 import java.text.NumberFormat;
 import java.time.LocalDate;
+import java.time.Period;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
@@ -46,6 +47,10 @@ public class Funcionario extends Pessoa {
     int numeroDoMes = dataNascimento.getMonthValue();
 
     return numeroDoMes == 10 || numeroDoMes == 12;
+  }
+
+  public static int calcularIdade(LocalDate nascimento, LocalDate hoje) {
+    return Period.between(nascimento, hoje).getYears();
   }
 
   @Override
