@@ -4,9 +4,7 @@ import guilherme.challenge.entities.Funcionario;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 public class Main {
   public static void main(String[] args) {
@@ -28,5 +26,18 @@ public class Main {
 
     System.out.printf("Listando todos os funcionários: " + funcionarios.toString());
 
+    funcionarios.forEach(funcionario -> funcionario.aumentarSalario(funcionario.getSalario()));
+
+    System.out.println();
+    System.out.printf("Listando todos os funcionários com aumento de 10 no salário: " + funcionarios.toString());
+
+    Map<String, List<Funcionario>> funcionariosPorFuncao = new HashMap<>();
+
+    funcionarios.forEach(funcionario -> {
+      // Tentei desenrolar sozinho algo aqui mas me falta conhecimento da sintaxe dessa linguagem
+      // Me recordo apenas de como declarar um Map mas não lembro como utilizar ele a fundo
+      // O que pensei foi em verificar para cada funcionario se a funcao dele ja foi declarada antes no map, e se não
+      // criar uma lista V para essa funcao K e ir adicionando os funcionarios que baterem com tal funcao K na lista
+    });
   }
 }

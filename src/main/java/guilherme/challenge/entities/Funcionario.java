@@ -35,6 +35,12 @@ public class Funcionario extends Pessoa {
     this.funcao = funcao;
   }
 
+  public void aumentarSalario(BigDecimal salario) {
+    BigDecimal aumento = new BigDecimal("0.10");
+    BigDecimal novoSalario = salario.add(salario.multiply(aumento));
+    this.setSalario(novoSalario);
+  }
+
   @Override
   public String toString() {
     DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
