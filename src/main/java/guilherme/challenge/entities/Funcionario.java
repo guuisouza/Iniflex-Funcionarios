@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.Locale;
 
 public class Funcionario extends Pessoa {
@@ -39,6 +40,12 @@ public class Funcionario extends Pessoa {
     BigDecimal aumento = new BigDecimal("0.10");
     BigDecimal novoSalario = salario.add(salario.multiply(aumento));
     this.setSalario(novoSalario);
+  }
+
+  public boolean fazAniversarioEmOutDez(LocalDate dataNascimento) {
+    int numeroDoMes = dataNascimento.getMonthValue();
+
+    return numeroDoMes == 10 || numeroDoMes == 8;
   }
 
   @Override
