@@ -45,7 +45,7 @@ public class Funcionario extends Pessoa {
   public boolean fazAniversarioEmOutDez(LocalDate dataNascimento) {
     int numeroDoMes = dataNascimento.getMonthValue();
 
-    return numeroDoMes == 10 || numeroDoMes == 8;
+    return numeroDoMes == 10 || numeroDoMes == 12;
   }
 
   @Override
