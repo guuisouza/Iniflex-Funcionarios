@@ -3,6 +3,7 @@ package guilherme.challenge.application;
 import guilherme.challenge.entities.Funcionario;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.util.*;
@@ -10,6 +11,8 @@ import java.util.*;
 import static guilherme.challenge.entities.Funcionario.calcularIdade;
 
 public class Main {
+  public static final BigDecimal SALARIO_MINIMO = new BigDecimal("1212.00");
+
   public static void main(String[] args) {
     // 3.1 Inserir todos os funcionários, na mesma ordem e informações da tabela acima.
     List<Funcionario> funcionarios = new ArrayList<>(List.of(
@@ -30,12 +33,14 @@ public class Main {
 
     // 3.3  Imprimir todos os funcionários com todas suas informações, sendo que (formatacao de data/valor num)
     System.out.printf("Listando todos os funcionários: " + funcionarios.toString());
+    System.out.println();
 
     // 3.4 Os funcionários receberam 10% de aumento de salário, atualizar a lista de funcionários com novo valor.
     funcionarios.forEach(funcionario -> funcionario.aumentarSalario(funcionario.getSalario()));
 
     System.out.println();
     System.out.printf("Lista atualizada de todos os funcionários com aumento de 10 por cento no salário: " + funcionarios.toString());
+    System.out.println();
 
     // 3.5 e 3.6 Agrupar os funcionários por função em um MAP, sendo a chave a “função” e o valor a “lista de funcionários”.
     Map<String, List<Funcionario>> funcionariosPorFuncao = new HashMap<>();
@@ -59,7 +64,7 @@ public class Main {
     });
 
     System.out.println();
-    System.out.printf("Funcionários aniversariantes de Outubro/Dezembro: " + aniversariantesOutDez.toString());
+    System.out.printf("Listando os funcionários aniversariantes de Outubro/Dezembro: " + aniversariantesOutDez.toString());
 
     // 3.9 Imprimir o funcionário com a maior idade, exibir os atributos: nome e idade.
     System.out.println();
@@ -67,13 +72,14 @@ public class Main {
 
     if (maisVelho != null) {
       int idade = calcularIdade(maisVelho.getDataNascimento(), LocalDate.now());
-      System.out.printf("Funcionário mais velho: " + maisVelho.getNome() + " | " + "Idade: " + idade);
+      System.out.printf("O funcionário mais velho é: " + maisVelho.getNome() + " | " + "Idade: " + idade);
       System.out.println();
     }
 
     // 3.10 Imprimir a lista de funcionários por ordem alfabética.
     List<Funcionario> funcionariosOrdenados = funcionarios.stream().sorted(Comparator.comparing(Funcionario::getNome)).toList();
-    System.out.printf("Lista ordenada de funcionários: " + funcionariosOrdenados.toString());
+    System.out.println();
+    System.out.printf("Listando funcionários em ordem alfabetica: " + funcionariosOrdenados.toString());
 
     // 3.11 – Imprimir o total dos salários dos funcionários.
     BigDecimal totalSalarioFuncionarios = BigDecimal.ZERO;
@@ -88,5 +94,13 @@ public class Main {
     System.out.println();
     System.out.printf("O total de salário dos funcionários é: R$ %s%n",
             numberFormatter.format(totalSalarioFuncionarios));
+    System.out.println();
+
+    // 3.12 – Imprimir quantos salários mínimos ganha cada funcionário, considerando que o salário mínimo é R$1212.00.
+    System.out.println("Lista de quantos salários minimos cada funcionário recebe: ");
+    for (Funcionario f : funcionarios) {
+      BigDecimal totalSalarios = f.getSalario().divide(SALARIO_MINIMO, 2, RoundingMode.HALF_DOWN);
+      System.out.println(f.getNome() + " - " + totalSalarios + " salários mínimos");
+    }
   }
 }
