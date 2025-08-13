@@ -5,6 +5,7 @@ import guilherme.challenge.entities.Funcionario;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.*;
+import java.util.stream.Stream;
 
 import static guilherme.challenge.entities.Funcionario.calcularIdade;
 
@@ -69,5 +70,9 @@ public class Main {
       System.out.printf("Funcionário mais velho: " + maisVelho.getNome() + " | " + "Idade: " + idade);
       System.out.println();
     }
+
+    // 3.10 Imprimir a lista de funcionários por ordem alfabética.
+    List<Funcionario> funcionariosOrdenados = funcionarios.stream().sorted(Comparator.comparing(Funcionario::getNome)).toList();
+    System.out.printf("Lista ordenada de funcionários: " + funcionariosOrdenados.toString());
   }
 }
