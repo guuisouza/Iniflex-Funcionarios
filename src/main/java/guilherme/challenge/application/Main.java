@@ -3,9 +3,9 @@ package guilherme.challenge.application;
 import guilherme.challenge.entities.Funcionario;
 
 import java.math.BigDecimal;
+import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.util.*;
-import java.util.stream.Stream;
 
 import static guilherme.challenge.entities.Funcionario.calcularIdade;
 
@@ -74,5 +74,19 @@ public class Main {
     // 3.10 Imprimir a lista de funcionários por ordem alfabética.
     List<Funcionario> funcionariosOrdenados = funcionarios.stream().sorted(Comparator.comparing(Funcionario::getNome)).toList();
     System.out.printf("Lista ordenada de funcionários: " + funcionariosOrdenados.toString());
+
+    // 3.11 – Imprimir o total dos salários dos funcionários.
+    BigDecimal totalSalarioFuncionarios = BigDecimal.ZERO;
+    for (Funcionario funcionario : funcionarios) {
+      totalSalarioFuncionarios = totalSalarioFuncionarios.add(funcionario.getSalario());
+    }
+
+    NumberFormat numberFormatter = NumberFormat.getNumberInstance(new Locale("pt", "BR"));
+    numberFormatter.setMinimumFractionDigits(2);
+    numberFormatter.setMaximumFractionDigits(2);
+
+    System.out.println();
+    System.out.printf("O total de salário dos funcionários é: R$ %s%n",
+            numberFormatter.format(totalSalarioFuncionarios));
   }
 }
