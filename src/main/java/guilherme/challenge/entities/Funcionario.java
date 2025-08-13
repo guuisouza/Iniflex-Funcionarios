@@ -1,11 +1,11 @@
 package guilherme.challenge.entities;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.time.Period;
 import java.time.format.DateTimeFormatter;
-import java.util.List;
 import java.util.Locale;
 
 public class Funcionario extends Pessoa {
@@ -39,7 +39,7 @@ public class Funcionario extends Pessoa {
 
   public void aumentarSalario(BigDecimal salario) {
     BigDecimal aumento = new BigDecimal("0.10");
-    BigDecimal novoSalario = salario.add(salario.multiply(aumento));
+    BigDecimal novoSalario = salario.add(salario.multiply(aumento)).setScale(2, RoundingMode.HALF_UP);
     this.setSalario(novoSalario);
   }
 
